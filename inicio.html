@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clínica el Bienestar - Sistema de Gestión</title>
+    <style>
+        /* Constructor CSS para la página principal de la clínica */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .header-clinic {
+            text-align: center;
+            color: white;
+            padding: 30px 20px;
+        }
+        
+        .header-clinic h1 {
+            font-size: 42px;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .header-clinic .subtitle {
+            font-size: 18px;
+            margin: 10px 0;
+            opacity: 0.9;
+        }
+        
+        .header-clinic .mission {
+            font-size: 16px;
+            margin: 15px 0;
+            font-style: italic;
+            opacity: 0.8;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .main-content {
+            background-color: white;
+            border-radius: 20px;
+            padding: 50px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+        
+        .welcome-message {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .welcome-message h2 {
+            color: #2c3e50;
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+        
+        .welcome-message p {
+            color: #7f8c8d;
+            font-size: 18px;
+            line-height: 1.6;
+        }
+        
+        /* Constructor para los botones de navegación */
+        .action-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+        
+        .action-card {
+            background: linear-gradient(145deg, #f8f9fa, #e9ecef);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 2px solid #e9ecef;
+        }
+        
+        .action-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+        
+        .action-card.patient {
+            border-color: #3498db;
+        }
+        
+        .action-card.admin {
+            border-color: #27ae60;
+        }
+        
+        .action-card .icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+        
+        .action-card h3 {
+            color: #2c3e50;
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+        
+        .action-card p {
+            color: #7f8c8d;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+        
+        .btn-action {
+            display: inline-block;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-patient {
+            background: linear-gradient(45deg, #3498db, #2980b9);
+            color: white;
+        }
+        
+        .btn-patient:hover {
+            background: linear-gradient(45deg, #2980b9, #1f618d);
+        }
+        
+        .btn-admin {
+            background: linear-gradient(45deg, #27ae60, #2ecc71);
+            color: white;
+        }
+        
+        .btn-admin:hover {
+            background: linear-gradient(45deg, #229954, #27ae60);
+        }
+        
+        /* Constructor para la información del sistema */
+        .system-info {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 40px;
+        }
+        
+        .system-info h3 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 24px;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .info-item {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #3498db;
+        }
+        
+        .info-item h4 {
+            color: #3498db;
+            margin: 0 0 10px 0;
+        }
+        
+        .info-item p {
+            color: #7f8c8d;
+            margin: 0;
+            line-height: 1.4;
+        }
+        
+        .footer {
+            text-align: center;
+            color: white;
+            padding: 20px;
+            opacity: 0.8;
+        }
+        
+        /* Constructor responsivo */
+        @media (max-width: 768px) {
+            .main-content {
+                padding: 30px 20px;
+            }
+            
+            .action-buttons {
+                grid-template-columns: 1fr;
+            }
+            
+            .header-clinic h1 {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header principal de la clínica -->
+        <div class="header-clinic">
+            <h1>🏥 Clínica el Bienestar</h1>
+            <p class="subtitle">Especialistas en Traumatología</p>
+            <p class="mission">Organización sin fines de lucro dedicada a apoyar a pacientes con problemas traumatológicos</p>
+        </div>
+        
+        <!-- Contenido principal -->
+        <div class="main-content">
+            <div class="welcome-message">
+                <h2>Sistema de Gestión Integral</h2>
+                <p>Solución tecnológica diseñada para optimizar el registro y control de pacientes, reduciendo las colas y mejorando la eficiencia en nuestros procesos internos.</p>
+            </div>
+            
+            <!-- Botones de acción principales -->
+            <div class="action-buttons">
+                <!-- Card para registro de pacientes -->
+                <div class="action-card patient">
+                    <div class="icon">🩺</div>
+                    <h3>Registro de Pacientes</h3>
+                    <p>Sistema para registrar pacientes del área de traumatología con datos completos: nombre, apellido, identificación, dirección, teléfono, correo y motivo de consulta.</p>
+                    <a href="formulario_pacientes.html" class="btn-action btn-patient">
+                        Registrar Paciente
+                    </a>
+                </div>
+                
+                <!-- Card para registro de personal -->
+                <div class="action-card admin">
+                    <div class="icon">👥</div>
+                    <h3>Personal Administrativo</h3>
+                    <p>Módulo de acceso para secretarias y personal administrativo con validaciones específicas: usuario máx. 10 caracteres (MAYÚSCULAS), clave mín. 8 caracteres (minúsculas).</p>
+                    <a href="formulario_usuarios.html" class="btn-action btn-admin">
+                        Registrar Personal
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Información del sistema -->
+            <div class="system-info">
+                <h3>🔧 Características del Sistema</h3>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <h4>🔗 Integración HTML-PHP</h4>
+                        <p>Conexión mediante formularios HTML que envían datos a scripts PHP para procesamiento y validación.</p>
+                    </div>
+                    <div class="info-item">
+                        <h4>✅ Validaciones Robustas</h4>
+                        <p>Sistema dual de validación: JavaScript en cliente y PHP en servidor para máxima seguridad.</p>
+                    </div>
+                    <div class="info-item">
+                        <h4>🛡️ Seguridad de Datos</h4>
+                        <p>Encriptación de contraseñas, validación de duplicados y sanitización de datos de entrada.</p>
+                    </div>
+                    <div class="info-item">
+                        <h4>📊 Control de Registros</h4>
+                        <p>Sistema de almacenamiento y control de pacientes y personal con logs de auditoría.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer">
+            <p>© 2025 Clínica el Bienestar - Sistema desarrollado para mejorar la atención a pacientes traumatológicos</p>
+        </div>
+    </div>
+</body>
+</html>

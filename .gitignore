@@ -1,0 +1,27 @@
+
+dashboard/
+img/
+webalizer/
+xampp/
+
+# Archivos por defecto de XAMPP
+applications.html
+bitnami.css
+favicon.ico
+index.php
+
+
+pacientes_traumatologia.txt
+personal_administrativo.txt
+logs_registro.txt
+usuarios.txt
+
+
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak
+
+# Configuraciones locales
+.vscode/
+.idea/

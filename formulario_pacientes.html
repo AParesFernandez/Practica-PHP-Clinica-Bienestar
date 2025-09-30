@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clínica el Bienestar - Registro de Pacientes Traumatología</title>
+    <style>
+        /* Constructor CSS para el diseño del formulario de pacientes */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 700px;
+            margin: 30px auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            font-size: 28px;
+            margin: 10px 0;
+        }
+        
+        .header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        
+        .container {
+            background-color: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        h2 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 24px;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        
+        /* Constructor para los grupos de formulario */
+        .form-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .form-group {
+            flex: 1;
+            margin-bottom: 20px;
+        }
+        
+        .form-group.full-width {
+            flex: 100%;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #34495e;
+            font-size: 14px;
+        }
+        
+        /* Constructor para los elementos de entrada */
+        input[type="text"], 
+        input[type="email"], 
+        input[type="tel"], 
+        select, 
+        textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #bdc3c7;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 14px;
+            transition: border-color 0.3s ease;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 5px rgba(52, 152, 219, 0.3);
+        }
+        
+        textarea {
+            height: 80px;
+            resize: vertical;
+        }
+        
+        /* Constructor para el botón de envío */
+        .btn-submit {
+            background: linear-gradient(45deg, #3498db, #2980b9);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            width: 100%;
+            transition: transform 0.2s ease;
+        }
+        
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+        }
+        
+        .navigation {
+            text-align: center;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #ecf0f1;
+        }
+        
+        .navigation a {
+            color: #3498db;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 0 15px;
+        }
+        
+        .navigation a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header de la Clínica -->
+    <div class="header">
+        <h1>🏥 Clínica el Bienestar</h1>
+        <p>Especialistas en Traumatología - Organización sin fines de lucro</p>
+    </div>
+
+    <div class="container">
+        <h2>📋 Registro de Pacientes - Área de Traumatología</h2>
+        
+        <!-- 
+        CONEXIÓN E INTEGRACIÓN HTML-PHP:
+        - El atributo 'action' especifica el archivo PHP que procesará los datos
+        - El método 'POST' envía los datos de forma segura
+        - Los atributos 'name' de cada input corresponden a las variables $_POST en PHP
+        -->
+        <form action="registro_pacientes.php" method="POST">
+            
+            <!-- Fila 1: Nombre y Apellido -->
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="nombre">* Nombre:</label>
+                    <input type="text" id="nombre" name="nombre" placeholder="Ej: Juan Carlos" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="apellido">* Apellido:</label>
+                    <input type="text" id="apellido" name="apellido" placeholder="Ej: González Pérez" required>
+                </div>
+            </div>
+            
+            <!-- Fila 2: Identificación y Sexo -->
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="identificacion">* Identificación (RUT/CI):</label>
+                    <input type="text" id="identificacion" name="identificacion" placeholder="12.345.678-9" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="sexo">* Sexo:</label>
+                    <select id="sexo" name="sexo" required>
+                        <option value="">Seleccionar...</option>
+                        <option value="masculino">Masculino</option>
+                        <option value="femenino">Femenino</option>
+                    </select>
+                </div>
+            </div>
+            
+            <!-- Fila 3: Dirección (ancho completo) -->
+            <div class="form-group full-width">
+                <label for="direccion">* Dirección:</label>
+                <input type="text" id="direccion" name="direccion" placeholder="Ej: Av. Las Condes 123, Santiago" required>
+            </div>
+            
+            <!-- Fila 4: Teléfono y Correo -->
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="telefono">* Teléfono:</label>
+                    <input type="tel" id="telefono" name="telefono" placeholder="+56 9 1234 5678" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="correo">* Correo Electrónico:</label>
+                    <input type="email" id="correo" name="correo" placeholder="ejemplo@correo.com" required>
+                </div>
+            </div>
+            
+            <!-- Motivo de la Consulta -->
+            <div class="form-group full-width">
+                <label for="motivo_consulta">* Motivo de la Consulta (Traumatología):</label>
+                <textarea id="motivo_consulta" name="motivo_consulta" placeholder="Describa brevemente el motivo de su consulta traumatológica..." required></textarea>
+            </div>
+            
+            <button type="submit" class="btn-submit">
+                🩺 Registrar Paciente
+            </button>
+        </form>
+        
+        <div class="navigation">
+            <a href="inicio.html">🏠 Inicio</a>
+            <a href="formulario_usuarios.html">👥 Registrar Personal</a>
+        </div>
+    </div>
+</body>
+</html>

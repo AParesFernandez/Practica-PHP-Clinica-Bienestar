@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clínica el Bienestar - Registro Personal Administrativo</title>
+    <style>
+        /* Constructor CSS para el diseño del formulario de personal administrativo */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 650px;
+            margin: 30px auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #2c5aa0 0%, #1e3c72 100%);
+            min-height: 100vh;
+        }
+        
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            font-size: 28px;
+            margin: 10px 0;
+        }
+        
+        .header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        
+        .container {
+            background-color: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        h2 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 24px;
+            border-bottom: 3px solid #27ae60;
+            padding-bottom: 10px;
+        }
+        
+        /* Constructor para elementos específicos del personal */
+        .requirements {
+            background-color: #f8f9fa;
+            border-left: 4px solid #27ae60;
+            padding: 15px;
+            margin-bottom: 25px;
+            border-radius: 5px;
+        }
+        
+        .requirements h4 {
+            margin: 0 0 10px 0;
+            color: #27ae60;
+        }
+        
+        .requirements ul {
+            margin: 0;
+            padding-left: 20px;
+            color: #555;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #34495e;
+            font-size: 14px;
+        }
+        
+        /* Constructor para elementos de entrada con validaciones específicas */
+        input[type="text"], 
+        input[type="email"], 
+        input[type="password"], 
+        select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #bdc3c7;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 14px;
+            transition: border-color 0.3s ease;
+        }
+        
+        input:focus, select:focus {
+            outline: none;
+            border-color: #27ae60;
+            box-shadow: 0 0 5px rgba(39, 174, 96, 0.3);
+        }
+        
+        /* Constructor para validaciones visuales */
+        .input-valid {
+            border-color: #27ae60 !important;
+            background-color: #f8fff8;
+        }
+        
+        .input-invalid {
+            border-color: #e74c3c !important;
+            background-color: #fff8f8;
+        }
+        
+        .validation-message {
+            font-size: 12px;
+            margin-top: 5px;
+            padding: 5px;
+            border-radius: 3px;
+        }
+        
+        .validation-success {
+            color: #27ae60;
+            background-color: #f8fff8;
+        }
+        
+        .validation-error {
+            color: #e74c3c;
+            background-color: #fff8f8;
+        }
+        
+        /* Constructor para el botón de registro */
+        .btn-register {
+            background: linear-gradient(45deg, #27ae60, #2ecc71);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            width: 100%;
+            transition: transform 0.2s ease;
+        }
+        
+        .btn-register:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(39, 174, 96, 0.4);
+        }
+        
+        .navigation {
+            text-align: center;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #ecf0f1;
+        }
+        
+        .navigation a {
+            color: #27ae60;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 0 15px;
+        }
+        
+        .navigation a:hover {
+            text-decoration: underline;
+        }
+    </style>
+    
+    <script>
+        // Constructor JavaScript para validaciones en tiempo real
+        function validarUsuario() {
+            const usuario = document.getElementById('usuario').value;
+            const messageDiv = document.getElementById('usuario-message');
+            
+            // Validación: máximo 10 caracteres, solo mayúsculas
+            if (usuario.length > 10) {
+                messageDiv.textContent = '❌ Máximo 10 caracteres';
+                messageDiv.className = 'validation-message validation-error';
+                return false;
+            } else if (usuario !== usuario.toUpperCase()) {
+                messageDiv.textContent = '❌ Solo letras mayúsculas';
+                messageDiv.className = 'validation-message validation-error';
+                return false;
+            } else if (usuario.length >= 3) {
+                messageDiv.textContent = '✅ Usuario válido';
+                messageDiv.className = 'validation-message validation-success';
+                return true;
+            } else {
+                messageDiv.textContent = '';
+                return false;
+            }
+        }
+        
+        function validarClave() {
+            const clave = document.getElementById('clave').value;
+            const messageDiv = document.getElementById('clave-message');
+            
+            // Validación: mínimo 8 caracteres, solo minúsculas
+            if (clave.length < 8) {
+                messageDiv.textContent = '❌ Mínimo 8 caracteres';
+                messageDiv.className = 'validation-message validation-error';
+                return false;
+            } else if (clave !== clave.toLowerCase()) {
+                messageDiv.textContent = '❌ Solo letras minúsculas';
+                messageDiv.className = 'validation-message validation-error';
+                return false;
+            } else {
+                messageDiv.textContent = '✅ Clave válida';
+                messageDiv.className = 'validation-message validation-success';
+                return true;
+            }
+        }
+        
+        // Constructor de evento para convertir automáticamente a mayúsculas
+        function convertirMayusculas(input) {
+            input.value = input.value.toUpperCase();
+            validarUsuario();
+        }
+        
+        // Constructor de evento para convertir automáticamente a minúsculas
+        function convertirMinusculas(input) {
+            input.value = input.value.toLowerCase();
+            validarClave();
+        }
+    </script>
+</head>
+<body>
+    <!-- Header de la Clínica -->
+    <div class="header">
+        <h1>🏥 Clínica el Bienestar</h1>
+        <p>Sistema de Registro - Personal Administrativo</p>
+    </div>
+
+    <div class="container">
+        <h2>👥 Registro de Personal Administrativo</h2>
+        
+        <!-- Requisitos del sistema -->
+        <div class="requirements">
+            <h4>📋 Requisitos del Sistema:</h4>
+            <ul>
+                <li><strong>Usuario:</strong> Máximo 10 caracteres, solo MAYÚSCULAS</li>
+                <li><strong>Clave:</strong> Mínimo 8 caracteres, solo minúsculas</li>
+                <li>Solo personal autorizado: Secretarias y Administrativos</li>
+            </ul>
+        </div>
+        
+        <!-- 
+        CONEXIÓN E INTEGRACIÓN HTML-PHP:
+        - Formulario conectado con registro_usuarios.php mediante 'action'
+        - Validaciones JavaScript (Constructor client-side) + PHP (Constructor server-side)
+        - Los 'name' attributes se mapean directamente a variables $_POST en PHP
+        -->
+        <form action="registro_usuarios.php" method="POST" onsubmit="return validarFormulario()">
+            
+            <div class="form-group">
+                <label for="usuario">* Usuario (Max. 10 caracteres - MAYÚSCULAS):</label>
+                <input type="text" 
+                       id="usuario" 
+                       name="usuario" 
+                       maxlength="10"
+                       oninput="convertirMayusculas(this)"
+                       placeholder="ADMIN01" 
+                       required>
+                <div id="usuario-message" class="validation-message"></div>
+            </div>
+            
+            <div class="form-group">
+                <label for="nombre_completo">* Nombre Completo:</label>
+                <input type="text" 
+                       id="nombre_completo" 
+                       name="nombre_completo" 
+                       placeholder="María José González López" 
+                       required>
+            </div>
+            
+            <div class="form-group">
+                <label for="clave">* Clave (Min. 8 caracteres - minúsculas):</label>
+                <input type="password" 
+                       id="clave" 
+                       name="clave" 
+                       oninput="convertirMinusculas(this)"
+                       placeholder="clavesecreta" 
+                       required>
+                <div id="clave-message" class="validation-message"></div>
+            </div>
+            
+            <div class="form-group">
+                <label for="confirmar_clave">* Confirmar Clave:</label>
+                <input type="password" 
+                       id="confirmar_clave" 
+                       name="confirmar_clave" 
+                       placeholder="Repetir clave" 
+                       required>
+            </div>
+            
+            <div class="form-group">
+                <label for="tipo_personal">* Tipo de Personal:</label>
+                <select id="tipo_personal" name="tipo_personal" required>
+                    <option value="">Seleccionar tipo...</option>
+                    <option value="secretaria">Secretaria</option>
+                    <option value="administrativo">Personal Administrativo</option>
+                    <option value="recepcionista">Recepcionista</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="email">* Email Institucional:</label>
+                <input type="email" 
+                       id="email" 
+                       name="email" 
+                       placeholder="usuario@clinicabienestar.cl" 
+                       required>
+            </div>
+            
+            <button type="submit" class="btn-register">
+                🔐 Registrar Personal
+            </button>
+        </form>
+        
+        <div class="navigation">
+            <a href="inicio.html">🏠 Inicio</a>
+            <a href="formulario_pacientes.html">🩺 Registrar Paciente</a>
+        </div>
+    </div>
+    
+    <script>
+        // Constructor de validación completa del formulario
+        function validarFormulario() {
+            const usuarioValido = validarUsuario();
+            const claveValida = validarClave();
+            
+            if (!usuarioValido || !claveValida) {
+                alert('Por favor, corrija los errores antes de continuar.');
+                return false;
+            }
+            
+            // Validar que las claves coincidan
+            const clave = document.getElementById('clave').value;
+            const confirmarClave = document.getElementById('confirmar_clave').value;
+            
+            if (clave !== confirmarClave) {
+                alert('Las claves no coinciden.');
+                return false;
+            }
+            
+            return true;
+        }
+    </script>
+</body>
+</html>
